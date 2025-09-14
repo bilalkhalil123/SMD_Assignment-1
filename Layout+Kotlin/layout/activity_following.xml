@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <!-- Top Status Bar -->
+    <LinearLayout
+        android:id="@+id/statusBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="@color/background_white"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Time (Top Left) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="start|center_vertical">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/time"
+                android:contentDescription="Time Icon"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="9:30"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Camera (Top Center) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="match_parent"
+                android:background="@android:color/black"
+                android:contentDescription="Camera"
+                android:scaleType="centerInside"
+                android:src="@drawable/camera" />
+
+        </LinearLayout>
+
+        <!-- Signal, Signal2, Battery (Top Right) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/signal"
+                android:contentDescription="Signal"
+                android:layout_marginEnd="6dp"
+                android:scaleType="fitCenter"
+                android:tint="@android:color/black" />
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Signal 2"
+                android:scaleType="fitCenter"
+                android:src="@drawable/signal2"
+                android:tint="@android:color/black" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="60dp"
+                android:src="@drawable/battery"
+                android:contentDescription="Battery"
+                android:scaleType="fitCenter"
+                android:tint="@android:color/black" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tab Navigation (Following / You) -->
+    <LinearLayout
+        android:id="@+id/tabNavigationLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="32dp"
+        android:paddingVertical="16dp"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/statusBarLayout">
+
+        <!-- Following Tab (Active) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginEnd="40dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Following"
+                android:textSize="20sp"
+                android:textColor="#8B4513"
+                android:textStyle="bold"
+                android:paddingBottom="8dp" />
+
+            <!-- Active underline -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="#8B4513" />
+
+        </LinearLayout>
+
+        <!-- You Tab (Inactive) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="You"
+                android:textSize="20sp"
+                android:textColor="#999999"
+                android:paddingBottom="11dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Activity Feed -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tabNavigationLayout"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationLayout">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <!-- Activity 1: karennne liked 3 posts -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/profile_placeholder"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Karen Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="karennne liked 3 posts. 3h"
+                            android:textSize="14sp"
+                            android:textColor="@android:color/black" />
+
+                    </LinearLayout>
+
+                    <!-- Small images grid -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image1"
+                            android:scaleType="centerCrop"
+                            android:layout_marginEnd="4dp" />
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image2"
+                            android:scaleType="centerCrop"
+                            android:layout_marginEnd="4dp" />
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image3"
+                            android:scaleType="centerCrop" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Activity 2: kiero_d, zackjohn and craig_love liked joshua_l photo -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/joshua_profile"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Joshua Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kiero_d, zackjohn and craig_love liked joshua_l photo. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                </LinearLayout>
+
+                <!-- Single post image -->
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/placeholder_image4"
+                    android:scaleType="centerCrop"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <!-- Activity 3: kiero_d started following craig_love -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/profile_placeholder"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Kiero Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="kiero_d started following craig_love. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Activity 4: craig_love liked 8 posts -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/craig_love_profile"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Craig Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="craig_love liked 8 posts. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                    <!-- Large images grid (2 rows) -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="8dp">
+
+                        <!-- Row 1 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp">
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image5"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image6"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image7"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image8"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image9"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image10"
+                                android:scaleType="centerCrop" />
+
+                        </LinearLayout>
+
+                        <!-- Row 2 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image1"
+                                android:scaleType="centerCrop"
+                                android:layout_marginEnd="4dp" />
+
+                            <ImageView
+                                android:layout_width="45dp"
+                                android:layout_height="45dp"
+                                android:src="@drawable/placeholder_image2"
+                                android:scaleType="centerCrop" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Activity 5: maxjacobson and zackjohn liked mis_potter's post -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/jacob_profile"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Max Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="maxjacobson and zackjohn liked mis_potter's post. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                </LinearLayout>
+
+                <!-- Single post image -->
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/placeholder_image3"
+                    android:scaleType="centerCrop"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <!-- Activity 6: maxjacobson and craig_love liked martini_rond's post -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/jacob_profile"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Max Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="maxjacobson and craig_love liked martini_rond's post. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                </LinearLayout>
+
+                <!-- Single post image -->
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/placeholder_image4"
+                    android:scaleType="centerCrop"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <!-- Activity 7: karennne liked martini_rond's comment -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture with gradient border -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/profile_placeholder"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Karen Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="karennne liked martini_rond's comment: @martini_rond Nice! 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                </LinearLayout>
+
+                <!-- Single post image -->
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/placeholder_image5"
+                    android:scaleType="centerCrop"
+                    android:layout_marginStart="8dp" />
+
+            </LinearLayout>
+
+            <!-- Activity 8: maxjacobson liked 3 posts -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="12dp">
+
+                <!-- Profile Picture with gradient border -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/jacob_profile"
+                    android:background="@drawable/story_gradient_border"
+                    android:contentDescription="Max Profile"
+                    android:scaleType="centerCrop" />
+
+                <!-- Activity Content -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="maxjacobson liked 3 posts. 3h"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black" />
+
+                    <!-- Small images grid -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image6"
+                            android:scaleType="centerCrop"
+                            android:layout_marginEnd="4dp" />
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image7"
+                            android:scaleType="centerCrop"
+                            android:layout_marginEnd="4dp" />
+
+                        <ImageView
+                            android:layout_width="60dp"
+                            android:layout_height="60dp"
+                            android:src="@drawable/placeholder_image8"
+                            android:scaleType="centerCrop" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Navigation -->
+    <LinearLayout
+        android:id="@+id/bottomNavigationLayout"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:background="@android:color/white"
+        android:gravity="center"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toTopOf="@id/bottomIndicator">
+
+        <!-- Home -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="Home"
+            android:tint="#CCCCCC" />
+
+        <!-- Search -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_search"
+            android:contentDescription="Search"
+            android:tint="#CCCCCC" />
+
+        <!-- Add -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_add_post"
+            android:contentDescription="Add"
+            android:tint="#CCCCCC" />
+
+        <!-- Heart/Activity (Active) -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_heart"
+            android:contentDescription="Activity"
+            android:tint="#8B4513" />
+
+        <!-- Profile -->
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="24dp"
+            android:layout_weight="1"
+            android:src="@drawable/profile_placeholder"
+            android:contentDescription="Profile"
+            android:tint="#CCCCCC" />
+
+    </LinearLayout>
+
+    <!-- Bottom Indicator -->
+    <View
+        android:id="@+id/bottomIndicator"
+        android:layout_width="134dp"
+        android:layout_height="4dp"
+        android:background="#8B4513"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

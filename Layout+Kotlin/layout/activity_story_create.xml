@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- Story Background Image -->
+    <ImageView
+        android:id="@+id/storyBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/placeholder_image1"
+        android:scaleType="centerCrop"
+        android:contentDescription="Story Background" />
+
+    <!-- Top Status Bar -->
+    <LinearLayout
+        android:id="@+id/statusBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Time (Top Left) -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="9:30"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:gravity="start" />
+
+        <!-- Camera (Top Center) -->
+        <View
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@android:color/white" />
+
+        <!-- Signal, Signal2, Battery (Top Right) -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/signal2"
+                android:contentDescription="Signal"
+                android:layout_marginEnd="4dp"
+                android:tint="@android:color/white" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/signal2"
+                android:contentDescription="Signal 2"
+                android:layout_marginEnd="4dp"
+                android:tint="@android:color/white" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:src="@drawable/battery"
+                android:contentDescription="Battery"
+                android:tint="@android:color/white" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Top Editing Tools -->
+    <LinearLayout
+        android:id="@+id/editingToolsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/statusBarLayout">
+
+        <!-- Close/X Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_close_friends"
+            android:contentDescription="Close"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp" />
+
+        <!-- Stickers/Face Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_heart"
+            android:contentDescription="Stickers"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp"
+            android:layout_marginStart="16dp" />
+
+        <!-- Text/Aa Button -->
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text="Aa"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:background="@drawable/story_tool_background"
+            android:gravity="center"
+            android:layout_marginStart="16dp" />
+
+        <!-- Draw/Pen Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_edit_profile_button"
+            android:contentDescription="Draw"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp"
+            android:layout_marginStart="16dp" />
+
+        <!-- Music/Note Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_message"
+            android:contentDescription="Music"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp"
+            android:layout_marginStart="16dp" />
+
+        <!-- Add/Plus Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_add_post"
+            android:contentDescription="Add"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp"
+            android:layout_marginStart="16dp" />
+
+        <!-- More/Menu Button -->
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_more_vert"
+            android:contentDescription="More"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_tool_background"
+            android:padding="12dp"
+            android:layout_marginStart="16dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Story Options -->
+    <LinearLayout
+        android:id="@+id/storyOptionsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="24dp"
+        android:gravity="center"
+        app:layout_constraintBottom_toTopOf="@id/bottomIndicator">
+
+        <!-- Your Stories Button -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:background="@drawable/story_option_background"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:layout_marginEnd="8dp">
+
+            <!-- Profile Picture -->
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/jacob_profile"
+                android:background="@drawable/story_inner_circle"
+                android:contentDescription="Your Profile"
+                android:scaleType="centerCrop" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Your stories"
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:layout_marginStart="12dp" />
+
+        </LinearLayout>
+
+        <!-- Close Friends Button -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:background="@drawable/story_option_background"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:layout_marginStart="8dp">
+
+            <!-- Green Circle -->
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="@drawable/close_friends_circle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Close Friends"
+                android:textSize="14sp"
+                android:textColor="@android:color/white"
+                android:textStyle="bold"
+                android:layout_marginStart="12dp" />
+
+        </LinearLayout>
+
+        <!-- Send Arrow Button -->
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_arrow_right"
+            android:contentDescription="Send"
+            android:tint="@android:color/white"
+            android:background="@drawable/story_send_background"
+            android:padding="16dp"
+            android:layout_marginStart="16dp" />
+
+    </LinearLayout>
+
+    <!-- Bottom Indicator -->
+    <View
+        android:id="@+id/bottomIndicator"
+        android:layout_width="134dp"
+        android:layout_height="4dp"
+        android:background="#8B4513"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
